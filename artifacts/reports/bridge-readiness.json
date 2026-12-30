@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:05:33.504Z",
+  "mode": "live-read-only",
+  "status": "blocked-awaiting-bsc-testnet-assets",
+  "sourceChainId": 97,
+  "destinationChainId": 1105,
+  "address": "0x57365d5d38b4a96CF211FaE97797b107cA268d8F",
+  "sourceBalanceWei": "0",
+  "destinationBalanceWei": "0",
+  "amountWei": "100000000000000",
+  "minDeliveryFeeWei": "300000000000000",
+  "paused": false,
+  "frozen": false,
+  "contractSource": "https://github.com/bnb-chain/bnb-chain.github.io/blob/5294ff612c81b63b01efd34bc418317b70c2f736/docs/newl1/developers/cross-chain-bridge.md",
+  "submittedTransactionsThisRun": 0
+}

@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>New L1 Integration Doctor — evidence</title><style>body{font:16px/1.6 system-ui,sans-serif;background:#10141c;color:#edf1f8;max-width:1080px;margin:40px auto;padding:24px}h1{color:#f4c64e}p{max-width:85ch}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#192130;padding:24px;border-radius:12px;border:1px solid #354057}a{color:#f4c64e}.tag{display:inline-block;background:#293344;padding:4px 12px;border-radius:20px}</style></head><body><span class="tag">Executed evidence · scope recorded below</span><h1>New L1 Integration Doctor</h1><p>This report records the executed mode and limits. Local EVM results and controlled fixtures do not establish New L1 live transaction recovery or protocol finality. A read-only probe does not transfer funds.</p><pre>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;generatedAt&quot;: &quot;2026-12-30T15:04:22.132Z&quot;,
+  &quot;mode&quot;: &quot;local-evm&quot;,
+  &quot;network&quot;: {
+    &quot;chainId&quot;: 31337,
+    &quot;clientVersion&quot;: &quot;anvil/v1.7.1&quot;,
+    &quot;finalityRule&quot;: &quot;canonical local inclusion only&quot;
+  },
+  &quot;runtime&quot;: &quot;v24.16.0&quot;,
+  &quot;demonstrated&quot;: true,
+  &quot;cases&quot;: [
+    {
+      &quot;adapter&quot;: &quot;viem&quot;,
+      &quot;scenario&quot;: &quot;baseline&quot;,
+      &quot;expectedOracle&quot;: &quot;pass&quot;,
+      &quot;oraclePassed&quot;: true,
+      &quot;deliveredWei&quot;: &quot;1&quot;,
+      &quot;rawSubmissionRequests&quot;: 1,
+      &quot;acknowledgementsDropped&quot;: 0,
+      &quot;state&quot;: &quot;included-local&quot;,
+      &quot;hash&quot;: &quot;0x907aea7af646371e0141a1b714369fab5bc7abd0ba32fad2a49e32b518bcc6ab&quot;,
+      &quot;applicationRecovery&quot;: &quot;same-process&quot;
+    },
+    {
+      &quot;adapter&quot;: &quot;viem&quot;,
+      &quot;scenario&quot;: &quot;lost-acknowledgement-unsafe-retry&quot;,
+      &quot;expectedOracle&quot;: &quot;reject&quot;,
+      &quot;oraclePassed&quot;: false,
+      &quot;deliveredWei&quot;: &quot;2&quot;,
+      &quot;rawSubmissionRequests&quot;: 2,
+      &quot;acknowledgementsDropped&quot;: 1,
+      &quot;state&quot;: &quot;unsafe-new-payment-submitted&quot;,
+      &quot;hash&quot;: &quot;0xdf8e7bfe90a6152601ea7c6b29f5284bf382edd7667695799bb949d0ab8047e9&quot;,
+      &quot;applicationRecovery&quot;: &quot;unsafe-new-payment&quot;
+    },
+    {
+      &quot;adapter&quot;: &quot;viem&quot;,
+      &quot;scenario&quot;: &quot;lost-acknowledgement-durable-recovery&quot;,
+      &quot;expectedOracle&quot;: &quot;pass&quot;,
+      &quot;oraclePassed&quot;: true,
+      &quot;deliveredWei&quot;: &quot;1&quot;,
+      &quot;rawSubmissionRequests&quot;: 1,
+      &quot;acknowledgementsDropped&quot;: 1,
+      &quot;state&quot;: &quot;included-local&quot;,
+      &quot;hash&quot;: &quot;0x21bba4b2284365d48181767ce5e9cb71dc174cbc9570c609290462926ee2ba37&quot;,
+      &quot;applicationRecovery&quot;: &quot;new-process-from-journal&quot;
+    },
+    {
+      &quot;adapter&quot;: &quot;ethers&quot;,
+      &quot;scenario&quot;: &quot;baseline&quot;,
+      &quot;expectedOracle&quot;: &quot;pass&quot;,
+      &quot;oraclePassed&quot;: true,
+      &quot;deliveredWei&quot;: &quot;1&quot;,
+      &quot;rawSubmissionRequests&quot;: 1,
+      &quot;acknowledgementsDropped&quot;: 0,
+      &quot;state&quot;: &quot;included-local&quot;,
+      &quot;hash&quot;: &quot;0x0d33e28e5ba21cdaef98d8dbf559266d80bd087f3814877d4bebdd2bc01a2abc&quot;,
+      &quot;applicationRecovery&quot;: &quot;same-process&quot;
+    },
+    {
+      &quot;adapter&quot;: &quot;ethers&quot;,
+      &quot;scenario&quot;: &quot;lost-acknowledgement-unsafe-retry&quot;,
+      &quot;expectedOracle&quot;: &quot;reject&quot;,
+      &quot;oraclePassed&quot;: false,
+      &quot;deliveredWei&quot;: &quot;2&quot;,
+      &quot;rawSubmissionRequests&quot;: 2,
+      &quot;acknowledgementsDropped&quot;: 1,
+      &quot;state&quot;: &quot;unsafe-new-payment-submitted&quot;,
+      &quot;hash&quot;: &quot;0x271d91e633b15bba78e60ea14f54e27445a5080413f235f0d9b569418f8671ef&quot;,
+      &quot;applicationRecovery&quot;: &quot;unsafe-new-payment&quot;
+    },
+    {
+      &quot;adapter&quot;: &quot;ethers&quot;,
+      &quot;scenario&quot;: &quot;lost-acknowledgement-durable-recovery&quot;,
+      &quot;expectedOracle&quot;: &quot;pass&quot;,
+      &quot;oraclePassed&quot;: true,
+      &quot;deliveredWei&quot;: &quot;1&quot;,
+      &quot;rawSubmissionRequests&quot;: 1,
+      &quot;acknowledgementsDropped&quot;: 1,
+      &quot;state&quot;: &quot;included-local&quot;,
+      &quot;hash&quot;: &quot;0x3e183c4dc4ef9ef4083692695e7d959083818daf274ead8f529ae4da6cb9a5ba&quot;,
+      &quot;applicationRecovery&quot;: &quot;new-process-from-journal&quot;
+    }
+  ],
+  &quot;limits&quot;: [
+    &quot;No New L1 or BSC testnet transaction is demonstrated by this local run.&quot;,
+    &quot;Anvil is not a New L1 simulator.&quot;,
+    &quot;The unsafe reference intentionally creates two one-wei local payments; the recovery reference creates one.&quot;
+  ]
+}
+</pre></body></html>

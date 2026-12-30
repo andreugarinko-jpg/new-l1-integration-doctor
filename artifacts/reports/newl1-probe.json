@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T14:59:17.224Z",
+  "mode": "live-read-only",
+  "network": "New L1 devnet",
+  "expectedChainId": 1105,
+  "endpointSource": "https://docs.bnbchain.org/newl1/get-started/network-info/",
+  "runtime": "v24.16.0",
+  "observations": [
+    {
+      "adapter": "viem",
+      "status": "pass",
+      "chainId": 1105,
+      "clientVersion": "newl1/v0.1.3",
+      "executedHeight": "7002010",
+      "finalizedHeight": "7002008",
+      "blockHash": "0x6516327ea8d7ff4f072e9a80a92b926bc534ac4b6f4f2387ccc6cf8be5acf6bd"
+    },
+    {
+      "adapter": "ethers",
+      "status": "pass",
+      "chainId": 1105,
+      "clientVersion": "newl1/v0.1.3",
+      "executedHeight": "7002024",
+      "finalizedHeight": "7002021",
+      "blockHash": "0x615cd978118e5a8c6da34b244d0eddb3e307579067844ab72275445e5567bbe4"
+    }
+  ],
+  "limits": [
+    "No live transaction was submitted by this probe.",
+    "Reported finality heights are RPC observations, not independent consensus verification."
+  ]
+}

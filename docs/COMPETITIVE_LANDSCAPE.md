@@ -6,6 +6,8 @@ BNB publishes New L1 protocol demonstrations for transaction tracking, finality,
 
 M1 must obtain or inspect the available suite and map its coverage against the application-level catalogue. Existing examples will be credited and reused only under applicable licenses. The proposal does not claim that protocol testing is missing or that no comparable tooling exists.
 
+A public-source [coverage audit](UPSTREAM_COVERAGE_AUDIT.md) now records the reviewed revision, observed overlap, and the remaining questions. The prototype demonstrates application interruption and reconciliation only; public-source inspection does not establish a gap in internal BNB tooling.
+
 ## Established tools
 
 | Tool | Documented role | Proposed relationship |

@@ -49,7 +49,7 @@ Foundry's local EVM does not reproduce all New L1 execution, fee, precompile, or
 
 M1 confirms endpoint access, development assets, client/deployment versions, supported methods, adapter feasibility, and overlap with BNB's existing examples/scenario suite. BNB Solutions Architecture input is requested for release-specific behavior and reset policy.
 
-No endpoint calls, SDK resolution, execution timings, prototype, or compatibility results have yet been verified by this project. The proposed 12-14-week schedule is a planning estimate, not a measured implementation result.
+A subsequent feasibility prototype has resolved pinned SDK dependencies, completed live read-only New L1 probes through both SDKs, and executed local interruption/recovery checks. See [the results](PROTOTYPE_RESULTS.md) for evidence and remaining limits. Live New L1 transaction recovery, full SDK compatibility, pilot demand, and all proposed milestones remain unverified. The proposed 12-14-week schedule is a planning estimate, not a measured implementation result.
 
 ## Outputs
 

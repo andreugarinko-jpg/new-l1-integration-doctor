@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:01:47.110Z",
+  "mode": "live-read-only",
+  "status": "blocked-awaiting-development-assets",
+  "funding": {
+    "address": "0x57365d5d38b4a96CF211FaE97797b107cA268d8F",
+    "network": "New L1 devnet",
+    "chainId": 1105,
+    "balanceWei": "0",
+    "requestedDevelopmentBalanceWei": "100000000000000",
+    "source": "https://docs.bnbchain.org/newl1/get-started/network-info/"
+  },
+  "submittedTransactions": 0
+}

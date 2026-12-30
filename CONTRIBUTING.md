@@ -1,6 +1,6 @@
 # Contributing
 
-The repository currently contains a grant proposal and technical design. Implementation has not started, so there is no executable test harness or installation procedure yet.
+The repository contains a submitted grant proposal baseline and an executed feasibility prototype. Run `npm ci`, `npm run typecheck`, `npm test`, and `npm run demo` to exercise the local workflows. See [the runbook](docs/RUNBOOK.md) for execution modes and limits.
 
 ## Useful feedback
 

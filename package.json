@@ -1,0 +1,37 @@
+{
+  "name": "new-l1-integration-doctor",
+  "version": "0.1.0-prototype.0",
+  "private": true,
+  "description": "A development-asset-only transaction recovery proof for BNB Chain New L1 integrations",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:report": "tsx --test --test-reporter=junit --test-reporter-destination=artifacts/reports/tests.junit.xml test/*.test.ts",
+    "probe": "tsx src/cli.ts probe",
+    "demo": "tsx src/cli.ts demo",
+    "devnet": "tsx src/cli.ts devnet",
+    "doctor": "tsx src/cli.ts",
+    "video": "tsx scripts/render-video.ts"
+  },
+  "dependencies": {
+    "ethers": "6.18.0",
+    "viem": "2.58.16"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2"
+  },
+  "optionalDependencies": {
+    "@foundry-rs/anvil-darwin-amd64": "1.7.1",
+    "@foundry-rs/anvil-darwin-arm64": "1.7.1",
+    "@foundry-rs/anvil-linux-amd64": "1.7.1",
+    "@foundry-rs/anvil-linux-arm64": "1.7.1",
+    "@foundry-rs/anvil-win32-amd64": "1.7.1"
+  }
+}

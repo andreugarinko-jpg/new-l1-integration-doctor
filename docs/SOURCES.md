@@ -15,6 +15,9 @@ Public documentation reviewed on 2026-12-30. These links support the proposal's 
 - Migration checklist: https://docs.bnbchain.org/newl1/get-started/migrate-from-bsc/
 - Protocol examples: https://docs.bnbchain.org/newl1/developers/examples/
 - Foundry behavior and limits: https://docs.bnbchain.org/newl1/developers/foundry/
+- New L1 bridge interface and published development contracts: https://docs.bnbchain.org/newl1/developers/cross-chain-bridge/
+- BSC Testnet funding channels: https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/
+- Reviewed documentation revision: https://github.com/bnb-chain/bnb-chain.github.io/tree/5294ff612c81b63b01efd34bc418317b70c2f736/docs/newl1
 
 ## Existing tools
 
@@ -30,10 +33,9 @@ BNB documents a New L1 devnet, standard RPC endpoints, transaction-lifecycle dif
 
 ## Not yet verified by this project
 
-- Live endpoint availability or method behavior.
-- Dependency installation, SDK adapter compatibility, execution timings, or any of the proposed scenarios.
+- Live transaction recovery on the New L1 devnet. Read-only endpoint calls and local SDK reference workflows are recorded in [the prototype results](PROTOTYPE_RESULTS.md); these are narrower than full SDK compatibility or full-scenario coverage.
 - Complete scope and availability of BNB's referenced scenario suite or internal tools.
 - Pilot participation or an independent reviewer engagement.
 - Current grant-award throughput, individual-applicant eligibility without a legal entity, or contract/payment terms.
 
-No grant award, endorsement, working release, test results, or partnership is claimed.
+Executed prototype tests are recorded in the results document and committed artifacts. No grant award, endorsement, production release, or partnership is claimed.

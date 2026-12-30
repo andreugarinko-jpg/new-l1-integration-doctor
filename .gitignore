@@ -9,3 +9,5 @@ artifacts/private/
 *.pem
 *keypair*.json
 application-private.*
+research/
+*.tsbuildinfo

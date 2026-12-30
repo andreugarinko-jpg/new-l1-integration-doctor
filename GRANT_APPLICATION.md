@@ -1,5 +1,7 @@
 # BNB Chain Grant Application Draft
 
+> Submitted proposal baseline, 2026-12-30. The body below preserves the proposal's status at submission. Subsequent feasibility work and executed results are recorded separately in [PROTOTYPE_RESULTS.md](docs/PROTOTYPE_RESULTS.md); they do not represent completion of the proposed milestones.
+
 ## Project name
 
 New L1 Integration Doctor
