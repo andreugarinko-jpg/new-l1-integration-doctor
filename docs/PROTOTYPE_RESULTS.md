@@ -9,6 +9,7 @@ Environment: Windows, Node 24.16.0, npm 11.13.0. Resolved dependencies: viem 2.5
 | Command | Observed outcome |
 | --- | --- |
 | `npm install --no-audit --no-fund` | Dependencies installed; the initial parent Anvil installer failed on Windows and was replaced by the official platform-specific optional packages |
+| `npm ci --no-audit --no-fund` | Pass after rebuilding complete platform metadata in the lockfile from a clean manifest |
 | `npm run typecheck` | Pass |
 | `npm test` | 17 passed, 0 failed |
 | `npm run test:report` | 17 passed, 0 failed; [JUnit evidence](../artifacts/reports/tests.junit.xml) |

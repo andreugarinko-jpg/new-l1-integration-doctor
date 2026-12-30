@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Clear committed report snapshots before execution
+        run: node --input-type=module -e "import { rmSync } from 'node:fs'; for (const path of ['artifacts/reports/tests.junit.xml', 'artifacts/reports/local-recovery-demo.json', 'artifacts/reports/local-recovery-demo.html']) rmSync(path, { force: true });"
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:report

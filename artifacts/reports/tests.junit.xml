@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="both real SDKs expose duplicate local payments and recover a lost acknowledgement in a new process" time="9.142787" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\demo.test.ts"/>
-	<testcase name="a null receipt stays unresolved and recovery never submits a transaction" time="0.033110" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="a non-canonical receipt block cannot establish success" time="0.007877" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="an executed transaction above execution-finalized height remains unresolved" time="0.007992" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="successful receipt, execution-finalized height, and canonical recheck establish the declared RPC-based result" time="0.006664" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="a receipt change during finality recheck prevents success" time="0.007998" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="a receipt for a different transaction cannot establish success" time="0.008501" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="execution reversion is never classified as successful payment" time="0.008342" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="network errors preserve resumable evidence without storing exception text" time="0.010142" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="a mainnet or wrong-chain response stops recovery before receipt polling" time="0.008819" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="journals reject secret fields and invalid network identifiers" time="0.000803" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="reusing an existing operation journal cannot broadcast a new transfer" time="0.005505" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="signing helper rejects a wrong chain before signing or broadcasting" time="0.064258" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="malformed quantities cannot be interpreted as block heights" time="0.000444" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
-	<testcase name="reports redact keys, signed bytes, bearer credentials, and URL authentication" time="0.002281" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
-	<testcase name="transaction evidence hashes are retained" time="0.000324" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
-	<testcase name="HTML report escapes untrusted observations" time="0.000738" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
+	<testcase name="both real SDKs expose duplicate local payments and recover a lost acknowledgement in a new process" time="10.863333" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\demo.test.ts"/>
+	<testcase name="a null receipt stays unresolved and recovery never submits a transaction" time="0.041684" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a non-canonical receipt block cannot establish success" time="0.009000" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="an executed transaction above execution-finalized height remains unresolved" time="0.010062" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="successful receipt, execution-finalized height, and canonical recheck establish the declared RPC-based result" time="0.008849" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a receipt change during finality recheck prevents success" time="0.009739" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a receipt for a different transaction cannot establish success" time="0.008689" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="execution reversion is never classified as successful payment" time="0.009057" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="network errors preserve resumable evidence without storing exception text" time="0.011064" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a mainnet or wrong-chain response stops recovery before receipt polling" time="0.014198" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="journals reject secret fields and invalid network identifiers" time="0.000809" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="reusing an existing operation journal cannot broadcast a new transfer" time="0.006056" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="signing helper rejects a wrong chain before signing or broadcasting" time="0.062358" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="malformed quantities cannot be interpreted as block heights" time="0.000496" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="reports redact keys, signed bytes, bearer credentials, and URL authentication" time="0.003045" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
+	<testcase name="transaction evidence hashes are retained" time="0.000320" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
+	<testcase name="HTML report escapes untrusted observations" time="0.000728" classname="test" file="D:\Solana code\new-l1-integration-doctor\test\report.test.ts"/>
 	<!-- tests 17 -->
 	<!-- suites 0 -->
 	<!-- pass 17 -->
@@ -24,5 +24,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 12530.6663 -->
+	<!-- duration_ms 14658.4854 -->
 </testsuites>
