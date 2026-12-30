@@ -10,7 +10,13 @@ Since submitting the proposal, I have published a limited executable feasibility
 
 https://github.com/andreugarinko-jpg/new-l1-integration-doctor
 
-It runs through pinned viem and ethers adapters, demonstrates a lost submission acknowledgement on an isolated local EVM, rejects a deliberately faulty duplicate-payment retry, and accepts keyless reconciliation of the original saved hash in a new process. Seventeen automated checks pass locally. Both SDKs have also completed read-only probes and live one-wei recovery references against New L1 devnet chain 1105, observed as client newl1/v0.1.3. Each live reference submitted once, lost its successful acknowledgement at a local proxy, and reconciled the original hash in a keyless new process. Reports, transaction hashes, source, reproduction instructions, CI configuration, and a two-minute evidence video are public.
+It runs through pinned viem and ethers adapters, demonstrates a lost submission acknowledgement on an isolated local EVM, rejects a deliberately faulty duplicate-payment retry, and accepts keyless reconciliation of the original saved hash in a new process. Seventeen automated checks pass locally and in clean Windows/Ubuntu CI jobs; both CI jobs also produce the expected six-case local demonstration. The uploaded CI reports have been inspected and archived in the repository.
+
+Both SDKs have also completed read-only probes and live one-wei recovery references against New L1 devnet chain 1105, observed as client newl1/v0.1.3. Each live reference submitted once, lost its successful acknowledgement at a local proxy, and reconciled the original hash in a keyless new process. Reports, transaction hashes, source, reproduction instructions, successful CI evidence, and a two-minute evidence video are public.
+
+Executed results: https://github.com/andreugarinko-jpg/new-l1-integration-doctor/blob/main/docs/PROTOTYPE_RESULTS.md
+
+Completed CI run: https://github.com/andreugarinko-jpg/new-l1-integration-doctor/actions/runs/52780208334
 
 The scope is explicit: local Anvil execution is not New L1 simulation, and the live execution-finalized classifications trust the configured RPC's receipt, canonical-block, and finality observations. Two fixed reference transfers do not establish broad compatibility. The prototype does not complete the proposed 40 scenarios or any independent review/pilot commitment.
 

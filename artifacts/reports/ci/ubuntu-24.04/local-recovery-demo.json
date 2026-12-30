@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:24:58.555Z",
+  "mode": "local-evm",
+  "network": {
+    "chainId": 31337,
+    "clientVersion": "anvil/v1.7.1",
+    "finalityRule": "canonical local inclusion only"
+  },
+  "runtime": "v24.22.3",
+  "demonstrated": true,
+  "cases": [
+    {
+      "adapter": "viem",
+      "scenario": "baseline",
+      "expectedOracle": "pass",
+      "oraclePassed": true,
+      "deliveredWei": "1",
+      "rawSubmissionRequests": 1,
+      "acknowledgementsDropped": 0,
+      "state": "included-local",
+      "hash": "0xbde4c5f505703ea7a4774446044a5ab8b17716cb9918b45592854f0e62c6fd31",
+      "applicationRecovery": "same-process"
+    },
+    {
+      "adapter": "viem",
+      "scenario": "lost-acknowledgement-unsafe-retry",
+      "expectedOracle": "reject",
+      "oraclePassed": false,
+      "deliveredWei": "2",
+      "rawSubmissionRequests": 2,
+      "acknowledgementsDropped": 1,
+      "state": "unsafe-new-payment-submitted",
+      "hash": "0x569eb7b8d653139da36e6cc553c807c8096fca1db56b3bdd271a6e2690182665",
+      "applicationRecovery": "unsafe-new-payment"
+    },
+    {
+      "adapter": "viem",
+      "scenario": "lost-acknowledgement-durable-recovery",
+      "expectedOracle": "pass",
+      "oraclePassed": true,
+      "deliveredWei": "1",
+      "rawSubmissionRequests": 1,
+      "acknowledgementsDropped": 1,
+      "state": "included-local",
+      "hash": "0x6a6d1877fffb080dbe55fb9ccf2b10c09549ac183de652c7cc45de956f53c581",
+      "applicationRecovery": "new-process-from-journal"
+    },
+    {
+      "adapter": "ethers",
+      "scenario": "baseline",
+      "expectedOracle": "pass",
+      "oraclePassed": true,
+      "deliveredWei": "1",
+      "rawSubmissionRequests": 1,
+      "acknowledgementsDropped": 0,
+      "state": "included-local",
+      "hash": "0xbd25d9714d51b21e84f4ac079e7ed332938460a2009e5cd074e2ccd8728760b9",
+      "applicationRecovery": "same-process"
+    },
+    {
+      "adapter": "ethers",
+      "scenario": "lost-acknowledgement-unsafe-retry",
+      "expectedOracle": "reject",
+      "oraclePassed": false,
+      "deliveredWei": "2",
+      "rawSubmissionRequests": 2,
+      "acknowledgementsDropped": 1,
+      "state": "unsafe-new-payment-submitted",
+      "hash": "0x000c8b4eb144a60a5103eb50bbe30fb47f02fd6f5624909b00222b180ac7995c",
+      "applicationRecovery": "unsafe-new-payment"
+    },
+    {
+      "adapter": "ethers",
+      "scenario": "lost-acknowledgement-durable-recovery",
+      "expectedOracle": "pass",
+      "oraclePassed": true,
+      "deliveredWei": "1",
+      "rawSubmissionRequests": 1,
+      "acknowledgementsDropped": 1,
+      "state": "included-local",
+      "hash": "0x634dfeed17b9691058515192dee69a096f1d04312eb41ebf21462d4e929f5bff",
+      "applicationRecovery": "new-process-from-journal"
+    }
+  ],
+  "limits": [
+    "No New L1 or BSC testnet transaction is demonstrated by this local run.",
+    "Anvil is not a New L1 simulator.",
+    "The unsafe reference intentionally creates two one-wei local payments; the recovery reference creates one."
+  ]
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="both real SDKs expose duplicate local payments and recover a lost acknowledgement in a new process" time="1.761839" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\demo.test.ts"/>
+	<testcase name="a null receipt stays unresolved and recovery never submits a transaction" time="0.021988" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a non-canonical receipt block cannot establish success" time="0.003206" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="an executed transaction above execution-finalized height remains unresolved" time="0.002960" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="successful receipt, execution-finalized height, and canonical recheck establish the declared RPC-based result" time="0.003101" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a receipt change during finality recheck prevents success" time="0.003049" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a receipt for a different transaction cannot establish success" time="0.002824" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="execution reversion is never classified as successful payment" time="0.002629" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="network errors preserve resumable evidence without storing exception text" time="0.002945" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="a mainnet or wrong-chain response stops recovery before receipt polling" time="0.002909" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="journals reject secret fields and invalid network identifiers" time="0.000388" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="reusing an existing operation journal cannot broadcast a new transfer" time="0.002063" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="signing helper rejects a wrong chain before signing or broadcasting" time="0.039733" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="malformed quantities cannot be interpreted as block heights" time="0.000143" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\recovery.test.ts"/>
+	<testcase name="reports redact keys, signed bytes, bearer credentials, and URL authentication" time="0.001188" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\report.test.ts"/>
+	<testcase name="transaction evidence hashes are retained" time="0.000120" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\report.test.ts"/>
+	<testcase name="HTML report escapes untrusted observations" time="0.000210" classname="test" file="D:\a\new-l1-integration-doctor\new-l1-integration-doctor\test\report.test.ts"/>
+	<!-- tests 17 -->
+	<!-- suites 0 -->
+	<!-- pass 17 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2658.4427 -->
+</testsuites>

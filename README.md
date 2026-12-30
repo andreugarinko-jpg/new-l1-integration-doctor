@@ -10,6 +10,7 @@ An open-source prototype for application-level transaction recovery and integrat
 | --- | --- | --- |
 | TypeScript check | Pass | `npm run typecheck` |
 | Automated tests | 17 passed, 0 failed on Windows / Node 24.16.0 | [JUnit report](artifacts/reports/tests.junit.xml) |
+| Clean-checkout CI | Windows and Ubuntu pass installation, typecheck, 17 tests each, and the six-case local demonstration | [Completed run](https://github.com/andreugarinko-jpg/new-l1-integration-doctor/actions/runs/52780208334), [archived verification](artifacts/reports/ci/verification.json) |
 | Local SDK demonstration | Six cases: baseline, faulty retry, repaired recovery for each SDK | [JSON report](artifacts/reports/local-recovery-demo.json) |
 | New L1 devnet reads | viem and ethers pass; chain 1105, client `newl1/v0.1.3` | [RPC observations](artifacts/reports/newl1-probe.json) |
 | Live devnet transfer recovery | Both SDKs: one wei, one raw submission, one dropped acknowledgement, keyless new-process recovery, RPC-observed execution finality | [Live proof](artifacts/reports/newl1-devnet-proof.json) |
@@ -24,7 +25,7 @@ Live recovery evidence includes the original transaction identifiers, recipients
 
 ## Run the prototype
 
-Prerequisite: Node.js 24 and npm. Tested on Windows with Node 24.16.0; CI is configured for Windows and Linux. The platform-specific official Anvil dependency is installed through npm; no separate Foundry install is required.
+Prerequisite: Node.js 24 and npm. Tested locally on Windows with Node 24.16.0 and in successful Windows/Ubuntu GitHub Actions runs. The platform-specific official Anvil dependency is installed through npm; no separate Foundry install is required.
 
 ```sh
 npm ci

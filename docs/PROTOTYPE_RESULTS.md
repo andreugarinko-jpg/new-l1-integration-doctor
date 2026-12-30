@@ -24,6 +24,19 @@ Environment: Windows, Node 24.16.0, npm 11.13.0. Resolved dependencies: viem 2.5
 
 The sandbox initially prevented test child processes; the same tests succeeded when permitted to launch the owned local Anvil process. Network requests likewise required network access. No real funds were purchased or used.
 
+## Verified CI execution
+
+[GitHub Actions run 52780208334](https://github.com/andreugarinko-jpg/new-l1-integration-doctor/actions/runs/52780208334) completed successfully for implementation commit `eccc5cdf435efab1cca6afd021636e35c0e8f468`. Both jobs installed from the lockfile with `npm ci`, passed typecheck and tests, and generated a fresh local demonstration. The workflow clears committed report snapshots before execution, so its uploads contain newly generated evidence.
+
+The two uploaded ZIP files were downloaded and their SHA-256 digests matched GitHub's published artifact digests. Their JUnit and demonstration files were then inspected and archived in the repository so the evidence remains available after the Actions retention period.
+
+| Runner | Observed Node version | Tests | Local demonstration | Archived evidence |
+| --- | --- | --- | --- | --- |
+| Windows | 24.24.0 | 17 passed, 0 failed/errors/skipped | All six cases matched their expected oracle result | [JUnit](../artifacts/reports/ci/windows-latest/tests.junit.xml), [JSON](../artifacts/reports/ci/windows-latest/local-recovery-demo.json) |
+| Ubuntu 24.04 | 24.22.3 | 17 passed, 0 failed/errors/skipped | All six cases matched their expected oracle result | [JUnit](../artifacts/reports/ci/ubuntu-24.04/tests.junit.xml), [JSON](../artifacts/reports/ci/ubuntu-24.04/local-recovery-demo.json) |
+
+[Verification metadata](../artifacts/reports/ci/verification.json) records the source commit, completed jobs, artifact identifiers/digests, and inspected counts. These are the same 17 checks run on two platforms, not 34 distinct checks. CI uses an isolated local EVM; the live-devnet evidence below was executed separately. Automated cloud execution does not constitute independent human technical review.
+
 ## The failure and repair
 
 The local proxy forwards one signed transfer to Anvil, then drops the successful acknowledgement. For each SDK, a deliberately faulty application responds by signing a new payment with the next nonce. The recipient receives two wei instead of one, and the oracle rejects the result.
@@ -41,7 +54,7 @@ These are three reference workflows repeated through two SDKs, not six distinct 
 
 - Broad SDK compatibility, real application integration, and behavior across multiple providers or devnet versions. Two fixed live reference transfers do not establish these.
 - Provider failover, application crash at every persistence boundary, power-loss durability, general application adapters, fee coverage, and the remaining proposed catalogue.
-- Independent execution or review. CI configuration exists; actual CI conclusions must be read from the repository's Actions runs.
+- Execution by an unaffiliated developer or independent human technical review. Automated execution on both CI platforms is verified above.
 - External developer demand, pilot recruitment, internal BNB tool overlap, grant eligibility, award, or payment terms.
 
 The parent demo process remains running while the independent recovery process starts. This establishes keyless recovery in a new process; it does not establish tolerance of a machine crash. The journal uses exclusive creation and atomic replacement but has no filesystem-sync durability guarantee or concurrent-worker lock.

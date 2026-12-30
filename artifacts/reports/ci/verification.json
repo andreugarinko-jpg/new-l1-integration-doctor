@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-30T19:22:49.611Z",
+  "mode": "github-actions-local-evm",
+  "repository": "andreugarinko-jpg/new-l1-integration-doctor",
+  "implementationCommit": "eccc5cdf435efab1cca6afd021636e35c0e8f468",
+  "run": {
+    "id": 52780208334,
+    "url": "https://github.com/andreugarinko-jpg/new-l1-integration-doctor/actions/runs/52780208334",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 163366881670,
+      "name": "local-evidence (ubuntu-24.04)",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "conclusion": "success"
+        },
+        {
+          "name": "Clear committed report snapshots before execution",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run demo",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 163366882371,
+      "name": "local-evidence (windows-latest)",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "conclusion": "success"
+        },
+        {
+          "name": "Clear committed report snapshots before execution",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run test:report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run demo",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18253990806,
+      "name": "prototype-evidence-windows-latest",
+      "createdAt": "2026-12-30T15:25:25Z",
+      "digest": "sha256:9b7a1ee66b56fb493453015448c5e70708209cfdf0cd3a9084fd18f70e67c16a",
+      "downloadIntegrityVerified": true
+    },
+    {
+      "id": 18252144251,
+      "name": "prototype-evidence-ubuntu-24.04",
+      "createdAt": "2026-12-30T15:24:59Z",
+      "digest": "sha256:144c6164eee818576a55a369c6b8668e2db66bf7f0cc86e771cfbb26f5a40a56",
+      "downloadIntegrityVerified": true
+    }
+  ],
+  "limits": [
+    "CI executes isolated local EVM reference workflows, not live devnet transactions.",
+    "GitHub runner automation is not independent human technical review."
+  ],
+  "results": [
+    {
+      "Platform": "windows-latest",
+      "Tests": 17,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "DemoCases": 6,
+      "DemoDemonstrated": true,
+      "Runtime": "v24.24.0",
+      "ClientVersion": "anvil/v1.7.1"
+    },
+    {
+      "Platform": "ubuntu-24.04",
+      "Tests": 17,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "DemoCases": 6,
+      "DemoDemonstrated": true,
+      "Runtime": "v24.22.3",
+      "ClientVersion": "anvil/v1.7.1"
+    }
+  ]
+}

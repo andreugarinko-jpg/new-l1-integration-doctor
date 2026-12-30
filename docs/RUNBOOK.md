@@ -63,4 +63,6 @@ The live-write paths are prototypes, not audited wallet or bridge tooling. Their
 
 JSON/HTML reports redact known credential fields, URL authentication/query values, and signed bytes. Review artifacts before publishing; the formatter is not a general secret-detection guarantee. CI uploads only named local reports and JUnit output, never the private directory or environment files.
 
+Inspected reports from the completed Windows/Ubuntu CI run are preserved under `artifacts/reports/ci/`, with source commit, artifact digests, and verification results in `verification.json`. These are historical snapshots of that implementation commit. They demonstrate local-EVM execution on GitHub runners; live-devnet results are stored separately. CI uploads have a 14-day retention period, while the committed copies remain in repository history.
+
 The committed [MP4](../artifacts/demo/evidence-walkthrough.mp4) is a silent walkthrough of actual executed reports. To regenerate it, provide an FFmpeg build with `drawtext` through `FFMPEG_PATH`, a font through `DOCTOR_VIDEO_FONT` if the default is unavailable, and first generate the demo, probe, live-devnet proof, and JUnit files. Then run `npm run video`. The renderer also recognizes an optional `ffmpeg-static` installation in ignored `artifacts/private/video-tools`; that tool is not a project or CI dependency.
