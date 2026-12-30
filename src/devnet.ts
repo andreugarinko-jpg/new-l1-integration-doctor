@@ -37,9 +37,10 @@ export async function runDevnetProof(send: boolean) {
     const funding = {
       address: account.address, network: 'New L1 devnet', chainId: 1105,
       balanceWei: balance.toString(), requestedDevelopmentBalanceWei: '100000000000000',
+      minimumBalanceForTwoTransfersWei: '42000000000002',
       source: 'https://docs.bnbchain.org/newl1/get-started/network-info/',
     };
-    if (!send) return { schemaVersion: 1, generatedAt: new Date().toISOString(), mode: 'live-read-only', status: balance >= 100_000_000_000_000n ? 'ready' : 'blocked-awaiting-development-assets', funding, submittedTransactions: 0 };
+    if (!send) return { schemaVersion: 1, generatedAt: new Date().toISOString(), mode: 'live-read-only', status: balance >= 42_000_000_000_002n ? 'ready' : 'blocked-awaiting-development-assets', funding, submittedTransactions: 0 };
     await mkdir(resolve('artifacts/private'), { recursive: true });
     const cases = [];
     for (const name of ['viem', 'ethers'] as AdapterName[]) {

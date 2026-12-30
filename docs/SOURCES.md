@@ -33,7 +33,7 @@ BNB documents a New L1 devnet, standard RPC endpoints, transaction-lifecycle dif
 
 ## Not yet verified by this project
 
-- Live transaction recovery on the New L1 devnet. Read-only endpoint calls and local SDK reference workflows are recorded in [the prototype results](PROTOTYPE_RESULTS.md); these are narrower than full SDK compatibility or full-scenario coverage.
+- Broad SDK compatibility, multi-provider behavior, and full-scenario coverage. Read-only calls, local references, and two live-devnet recovery transfers are recorded in [the prototype results](PROTOTYPE_RESULTS.md); these are narrower than those broader claims.
 - Complete scope and availability of BNB's referenced scenario suite or internal tools.
 - Pilot participation or an independent reviewer engagement.
 - Current grant-award throughput, individual-applicant eligibility without a legal entity, or contract/payment terms.

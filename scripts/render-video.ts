@@ -10,6 +10,7 @@ const privateRoot = resolve('artifacts/private');
 await mkdir(privateRoot, { recursive: true });
 const report = JSON.parse(await readFile('artifacts/reports/local-recovery-demo.json', 'utf8')) as { generatedAt: string; demonstrated: boolean; network: { clientVersion: string }; cases: DemoCase[] };
 const probe = JSON.parse(await readFile('artifacts/reports/newl1-probe.json', 'utf8')) as { generatedAt: string; observations: { adapter: string; status: string; clientVersion?: string }[] };
+const live = JSON.parse(await readFile('artifacts/reports/newl1-devnet-proof.json', 'utf8')) as { generatedAt: string; status: string; cases: { adapter: string; status: string; hash: string; state: string; deliveredWei: string }[] };
 const tests = await readFile('artifacts/reports/tests.junit.xml', 'utf8');
 const testCount = (tests.match(/<testcase\s/g) ?? []).length;
 const failureCount = (tests.match(/<failure(?:\s|>)/g) ?? []).length;
@@ -37,8 +38,8 @@ const slides = [
   ['ETHERS: UNSAFE REFERENCE', `Raw submissions: ${ethersUnsafe.rawSubmissionRequests}`, `Recipient received: ${ethersUnsafe.deliveredWei} wei | intended: 1 wei`, `Oracle result: ${ethersUnsafe.oraclePassed ? 'PASS' : 'REJECT - duplicate payment detected'}`, '', 'Same application error, independently exercised SDK.'],
   ['ETHERS: DURABLE RECOVERY', `Raw submissions: ${ethersSafe.rawSubmissionRequests}`, `Recipient received: ${ethersSafe.deliveredWei} wei`, `State: ${ethersSafe.state}`, `Recovery: ${ethersSafe.applicationRecovery}`, '', 'Recovery requires no signing key in the new process.'],
   ['AUTOMATED VERIFICATION', `Executed tests: ${testCount} | failures: ${failureCount}`, `Local node: ${report.network.clientVersion}`, `viem ${dependencies.dependencies.viem} | ethers ${dependencies.dependencies.ethers}`, '', 'Checks cover uncertainty, canonical mismatch, finality', 'rechecks, wrong-chain rejection, and report redaction.'],
-  ['EVIDENCE THAT CAN BE REPEATED', 'Hash persisted before broadcast.', 'No private key or signed bytes in the journal.', 'JSON + HTML reports preserve mode and limits.', 'Faulty example rejected; repaired example accepted.', '', 'npm ci', 'npm test', 'npm run demo'],
-  ['SCOPE OF THIS EVIDENCE', 'Anvil is a local EVM, not a New L1 simulator.', 'Local inclusion is not New L1 execution finality.', 'New L1 SDK reads were executed against the devnet.', 'Live transaction proof is separate and needs test assets.', '', 'The prototype does not implement all 40 proposed scenarios.'],
+  ['LIVE NEW L1 TRANSACTION RECOVERY', `Executed: ${live.generatedAt} | ${live.status}`, ...live.cases.flatMap(item => [`${item.adapter}: ${item.state} | received ${item.deliveredWei} wei`, item.hash]), '', 'Both resumed the original hash in a keyless new process.'],
+  ['SCOPE OF THIS EVIDENCE', 'Anvil is a local EVM, not a New L1 simulator.', 'Local inclusion is not New L1 execution finality.', 'New L1 reads and one-wei recovery were executed live.', 'Live results trust the configured RPC observations.', '', 'The prototype does not implement all 40 proposed scenarios.'],
   ['UPSTREAM COVERAGE AUDIT', 'Official BNB protocol examples were inspected.', 'Docs revision: 5294ff612c81b63b01efd34bc418317b70c2f736', 'A full scenario suite is referenced but not available', 'in the reviewed New L1 documentation directory.', '', 'Additional scope: application interruption + CI evidence.'],
   ['REVIEW THE EXECUTED ARTIFACTS', 'Source, audit, reports, and reproduction instructions:', '', 'github.com/andreugarinko-jpg/new-l1-integration-doctor', '', `Local demonstration: ${report.demonstrated ? 'PASS' : 'CHECK REPORT'}`, 'Grant proposal: USD 50,000 | MIT source'],
 ];

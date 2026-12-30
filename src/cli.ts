@@ -29,14 +29,14 @@ async function main() {
   }
   if (command === 'devnet') {
     const report = await runDevnetProof(values.send);
-    const files = await writeReport(values.out ?? 'artifacts/reports/newl1-devnet-readiness', report);
+    const files = await writeReport(values.out ?? (values.send ? 'artifacts/reports/newl1-devnet-proof' : 'artifacts/reports/newl1-devnet-readiness'), report);
     console.log(reportJson({ ...report, files }));
     if (report.status !== 'ready' && report.status !== 'pass') process.exitCode = 2;
     return;
   }
   if (command === 'bridge') {
     const report = await bridgeDevelopmentAssets(values.send);
-    const files = await writeReport(values.out ?? 'artifacts/reports/bridge-readiness', report);
+    const files = await writeReport(values.out ?? (values.send ? 'artifacts/reports/bridge-proof' : 'artifacts/reports/bridge-readiness'), report);
     console.log(reportJson({ ...report, files }));
     if (!['destination-funded', 'destination-already-funded', 'ready-for-gas-estimate'].includes(report.status)) process.exitCode = 2;
     return;

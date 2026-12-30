@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:22:49.482Z",
+  "mode": "live-devnet",
+  "operation": {
+    "schemaVersion": 1,
+    "chainId": 1105,
+    "hash": "0x21a5cee960ead656d8a67e5fc673584cdb6a6a00947c9f0b53015d4fa291d083",
+    "from": "0x57365d5d38b4a96CF211FaE97797b107cA268d8F",
+    "to": "0x3e6EE5fC031166721CA82bFd5e595393B422f98B",
+    "nonce": 1,
+    "valueWei": "1",
+    "state": "execution-finalized",
+    "observedBlockNumber": "0x6af228",
+    "observedBlockHash": "0xf9cd998ebf6c19ebe29f9da4227d01cd222d84082953b2dda2ef323a80778cac"
+  },
+  "submittedTransactionsByRecovery": 0
+}

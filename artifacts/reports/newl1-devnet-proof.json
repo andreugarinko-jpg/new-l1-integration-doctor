@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:22:01.006Z",
+  "mode": "live-devnet",
+  "status": "pass",
+  "funding": {
+    "address": "0x57365d5d38b4a96CF211FaE97797b107cA268d8F",
+    "network": "New L1 devnet",
+    "chainId": 1105,
+    "balanceWei": "100000000000000",
+    "requestedDevelopmentBalanceWei": "100000000000000",
+    "source": "https://docs.bnbchain.org/newl1/get-started/network-info/"
+  },
+  "cases": [
+    {
+      "adapter": "viem",
+      "status": "pass",
+      "submittedThisRun": true,
+      "droppedAcknowledgements": 1,
+      "rawSubmissionRequests": 1,
+      "hash": "0xe7e47cb47b02a089f34496093d253018c5728c06c762b36464cf227dfdd89e24",
+      "state": "execution-finalized",
+      "deliveredWei": "1",
+      "applicationRecovery": "new-process-from-journal"
+    },
+    {
+      "adapter": "ethers",
+      "status": "pass",
+      "submittedThisRun": true,
+      "droppedAcknowledgements": 1,
+      "rawSubmissionRequests": 1,
+      "hash": "0x21a5cee960ead656d8a67e5fc673584cdb6a6a00947c9f0b53015d4fa291d083",
+      "state": "execution-finalized",
+      "deliveredWei": "1",
+      "applicationRecovery": "new-process-from-journal"
+    }
+  ],
+  "limits": [
+    "Development assets only; each newly submitted transaction transfers one wei.",
+    "Recovery depends on the configured RPC and its canonical/finality observations.",
+    "Existing operation journals are resumed without submitting replacement payments."
+  ]
+}

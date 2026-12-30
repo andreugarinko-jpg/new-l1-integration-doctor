@@ -15,8 +15,11 @@ Environment: Windows, Node 24.16.0, npm 11.13.0. Resolved dependencies: viem 2.5
 | `npm run test:report` | 17 passed, 0 failed; [JUnit evidence](../artifacts/reports/tests.junit.xml) |
 | `npm run demo` | Six local cases produced their expected outcomes; [JSON](../artifacts/reports/local-recovery-demo.json), [HTML](../artifacts/reports/local-recovery-demo.html) |
 | `npm run probe` | Both SDKs returned chain ID 1105 and client `newl1/v0.1.3`; [JSON](../artifacts/reports/newl1-probe.json) |
-| `npm run devnet` | Read-only readiness check: zero balance; no transactions submitted; [JSON](../artifacts/reports/newl1-devnet-readiness.json) |
-| `npm run doctor -- bridge` | Read-only BSC Testnet bridge inspection: documented contract has code, minimum delivery fee 0.0003 test BNB, paused/frozen false at observation; funding blocked; [JSON](../artifacts/reports/bridge-readiness.json) |
+| `npm run devnet` | Read-only readiness check: sufficient remaining development balance after the proof; no transactions submitted; [JSON](../artifacts/reports/newl1-devnet-readiness.json) |
+| `npm run doctor -- bridge` | Read-only contract/fee inspection before funding: documented code, minimum delivery fee 0.0003 test BNB, paused/frozen false |
+| `npm run doctor -- bridge --send` | Source receipt successful, 0.0001 test BNB available at the destination; [bridge proof](../artifacts/reports/bridge-proof.json) |
+| `npm run devnet -- --send` | Both SDKs pass the live one-wei interruption/recovery check; [live proof](../artifacts/reports/newl1-devnet-proof.json) |
+| `npm run doctor -- recover ...` | Read-only rechecks for both original hashes: `execution-finalized`, zero submissions by recovery; [viem](../artifacts/reports/newl1-viem-recovery.json), [ethers](../artifacts/reports/newl1-ethers-recovery.json) |
 | `npm run video` | Created a 120-second silent walkthrough from executed reports; [MP4](../artifacts/demo/evidence-walkthrough.mp4) |
 
 The sandbox initially prevented test child processes; the same tests succeeded when permitted to launch the owned local Anvil process. Network requests likewise required network access. No real funds were purchased or used.
@@ -36,19 +39,28 @@ These are three reference workflows repeated through two SDKs, not six distinct 
 
 ## What remains unproved
 
-- Live New L1 submission, lost-acknowledgement recovery, and execution-finalized payment evidence. Only live reads have run.
+- Broad SDK compatibility, real application integration, and behavior across multiple providers or devnet versions. Two fixed live reference transfers do not establish these.
 - Provider failover, application crash at every persistence boundary, power-loss durability, general application adapters, fee coverage, and the remaining proposed catalogue.
 - Independent execution or review. CI configuration exists; actual CI conclusions must be read from the repository's Actions runs.
 - External developer demand, pilot recruitment, internal BNB tool overlap, grant eligibility, award, or payment terms.
 
 The parent demo process remains running while the independent recovery process starts. This establishes keyless recovery in a new process; it does not establish tolerance of a machine crash. The journal uses exclusive creation and atomic replacement but has no filesystem-sync durability guarantee or concurrent-worker lock.
 
-For New L1, the recovery code requires a successful receipt, matching canonical block, the documented execution-finalized height, and receipt/block rechecks. Fixture tests exercise that rule. Its result trusts the configured RPC; it is not an independent consensus proof. A null receipt, elapsed time, or transport failure is never interpreted as failed or finalized payment.
+For New L1, the recovery code requires a successful receipt, matching canonical block, the documented execution-finalized height, and receipt/block rechecks. Fixtures and two live development transfers exercise that rule. Its result trusts the configured RPC; it is not an independent consensus proof. A null receipt, elapsed time, or transport failure is never interpreted as failed or finalized payment.
 
-## Current funding dependency
+## Live development evidence
 
 Development-only public address: `0x57365d5d38b4a96CF211FaE97797b107cA268d8F`.
 
-The dedicated key is kept in ignored `.env.devnet`; it is absent from public reports and source. Do not send mainnet funds. The official Telegram funding channel is documented, but the available browser session is logged out. The request has not been sent. The reviewed website faucets require mainnet holdings or additional access; no requirement was bypassed.
+The dedicated key is kept in ignored `.env.devnet`; it is absent from public reports and source. Do not send mainnet funds. The applicant requested free development assets through the documented Telegram bot. BSC Testnet balance subsequently showed 0.1 tBNB. No mainnet holdings were purchased and no faucet requirement was bypassed.
 
-After free BSC Testnet assets are available, the documented bridge and guarded live proof can be attempted using the runbook. Their write paths have not yet been executed and are not covered by the passing local demonstration.
+The documented bridge submitted one source operation: `0xdb3f817917fb10744034f1c724ad5e8029bf2b1c781ba5028f9696b7dee9520d`. Its source receipt succeeded and destination balance reached 0.0001 development BNB. Availability is not an independent bridge-finality or transfer-attribution proof.
+
+At 2026-12-30T15:22:01.006Z, the live recovery report recorded:
+
+| Adapter | Transaction | Observation |
+| --- | --- | --- |
+| viem | `0xe7e47cb47b02a089f34496093d253018c5728c06c762b36464cf227dfdd89e24` | One raw submission, one dropped acknowledgement, one delivered wei, keyless recovery, `execution-finalized` |
+| ethers | `0x21a5cee960ead656d8a67e5fc673584cdb6a6a00947c9f0b53015d4fa291d083` | One raw submission, one dropped acknowledgement, one delivered wei, keyless recovery, `execution-finalized` |
+
+The local proxy dropped each successful RPC acknowledgement after admission. The independent recovery processes reconciled the saved original hashes. Later read-only rechecks recorded their recipient, nonce, canonical block number/hash, and zero recovery submissions. The live write paths have been exercised for these exact reference operations; they are not independently reviewed or exhaustively tested.

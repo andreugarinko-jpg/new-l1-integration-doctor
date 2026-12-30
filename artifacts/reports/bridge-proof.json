@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T15:20:58.282Z",
+  "mode": "live-devnet",
+  "status": "destination-funded",
+  "sourceChainId": 97,
+  "destinationChainId": 1105,
+  "address": "0x57365d5d38b4a96CF211FaE97797b107cA268d8F",
+  "sourceBalanceWei": "100000000000000000",
+  "destinationBalanceWei": "100000000000000",
+  "amountWei": "100000000000000",
+  "minDeliveryFeeWei": "300000000000000",
+  "paused": false,
+  "frozen": false,
+  "contractSource": "https://github.com/bnb-chain/bnb-chain.github.io/blob/5294ff612c81b63b01efd34bc418317b70c2f736/docs/newl1/developers/cross-chain-bridge.md",
+  "hash": "0xdb3f817917fb10744034f1c724ad5e8029bf2b1c781ba5028f9696b7dee9520d",
+  "sourceStatus": "success",
+  "submittedTransactionsThisRun": 1,
+  "limits": [
+    "Development assets only. Destination balance confirms availability, not independent attribution or bridge finality.",
+    "The source transaction hash is persisted before submission and reused on subsequent invocations."
+  ]
+}

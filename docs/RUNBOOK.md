@@ -37,7 +37,7 @@ For the currently prepared development account, the request text is:
 
 > I would like to get 0.001 tBNB on BSC Testnet (chain ID 97) to 0x57365d5d38b4a96CF211FaE97797b107cA268d8F for New L1 integration testing.
 
-Send only to the official account linked from those docs: [@bnbchain_official_bot](https://t.me/bnbchain_official_bot). A fresh clone creates a different dedicated account, so substitute its public address. This request is not yet sent from the current environment because Telegram is logged out.
+Send only to the official account linked from those docs: [@bnbchain_official_bot](https://t.me/bnbchain_official_bot). A fresh clone creates a different dedicated account, so substitute its public address. The applicant submitted this request and free test assets arrived; the recorded live proof is no longer blocked on funding.
 
 After assets arrive, the following commands attempt development-only writes:
 
@@ -46,9 +46,16 @@ npm run doctor -- bridge --send
 npm run devnet -- --send
 ```
 
-The bridge path checks source chain 97, destination 1105, published contract code, fee bounds, balance, and gas estimate. It transfers 0.0001 test BNB plus the queried delivery fee and source gas. The observed minimum fee was 0.0003 test BNB. The source transaction hash is persisted before broadcast; subsequent runs reconcile the same operation instead of creating another. Destination balance establishes availability only, not bridge finality or independent attribution. This write path is not yet executed.
+The bridge path checks source chain 97, destination 1105, published contract code, fee bounds, balance, and gas estimate. It transfers 0.0001 test BNB plus the queried delivery fee and source gas. The observed minimum fee was 0.0003 test BNB. The source transaction hash is persisted before broadcast; subsequent runs reconcile the same operation instead of creating another. Destination balance establishes availability only, not bridge finality or independent attribution. The [recorded source operation](../artifacts/reports/bridge-proof.json) succeeded and assets became available on New L1.
 
 The live proof transfers one wei per SDK to disposable development recipients, deliberately loses the successful acknowledgement locally, and starts a keyless recovery process. Existing journals are resumed. Do not delete journals to resolve uncertainty or create a replacement transfer. If no receipt/finality evidence is available, preserve the unresolved result; a timeout does not establish failure.
+
+Readiness commands and `--send` commands write separate report files. The committed [live proof](../artifacts/reports/newl1-devnet-proof.json) records the first executed submissions; later runs with those journals reconcile existing hashes and report no new submission. For a read-only recheck of either journal, use:
+
+```sh
+npm run doctor -- recover --adapter viem --rpc https://newl1-devnet-rpc.bnbchain.org/ --journal artifacts/private/devnet-viem.json --out artifacts/reports/newl1-viem-recovery
+npm run doctor -- recover --adapter ethers --rpc https://newl1-devnet-rpc.bnbchain.org/ --journal artifacts/private/devnet-ethers.json --out artifacts/reports/newl1-ethers-recovery
+```
 
 The live-write paths are prototypes, not audited wallet or bridge tooling. Their tests do not establish production suitability. All writes are confined by chain checks to the documented development networks.
 
@@ -56,4 +63,4 @@ The live-write paths are prototypes, not audited wallet or bridge tooling. Their
 
 JSON/HTML reports redact known credential fields, URL authentication/query values, and signed bytes. Review artifacts before publishing; the formatter is not a general secret-detection guarantee. CI uploads only named local reports and JUnit output, never the private directory or environment files.
 
-The committed [MP4](../artifacts/demo/evidence-walkthrough.mp4) is a silent walkthrough of actual executed reports. To regenerate it, provide an FFmpeg build with `drawtext` through `FFMPEG_PATH`, a font through `DOCTOR_VIDEO_FONT` if the default is unavailable, and first generate the demo, probe, and JUnit files. Then run `npm run video`. The renderer also recognizes an optional `ffmpeg-static` installation in ignored `artifacts/private/video-tools`; that tool is not a project or CI dependency.
+The committed [MP4](../artifacts/demo/evidence-walkthrough.mp4) is a silent walkthrough of actual executed reports. To regenerate it, provide an FFmpeg build with `drawtext` through `FFMPEG_PATH`, a font through `DOCTOR_VIDEO_FONT` if the default is unavailable, and first generate the demo, probe, live-devnet proof, and JUnit files. Then run `npm run video`. The renderer also recognizes an optional `ffmpeg-static` installation in ignored `artifacts/private/video-tools`; that tool is not a project or CI dependency.

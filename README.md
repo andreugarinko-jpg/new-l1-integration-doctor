@@ -2,7 +2,7 @@
 
 An open-source prototype for application-level transaction recovery and integration checks for BNB Chain's New L1.
 
-**Status: executed feasibility prototype, 2026-12-30.** A local failure-and-recovery demonstration works through pinned viem and ethers adapters. Both adapters have also completed read-only New L1 devnet probes. Live devnet transaction recovery remains blocked on free test assets; no completed pilot, grant award, or production readiness is claimed.
+**Status: executed feasibility prototype, 2026-12-30.** Local failure-and-recovery demonstrations and live New L1 devnet transaction recovery pass through pinned viem and ethers adapters. No completed pilot, independent review, grant award, or production readiness is claimed.
 
 ## Executed evidence
 
@@ -12,12 +12,15 @@ An open-source prototype for application-level transaction recovery and integrat
 | Automated tests | 17 passed, 0 failed on Windows / Node 24.16.0 | [JUnit report](artifacts/reports/tests.junit.xml) |
 | Local SDK demonstration | Six cases: baseline, faulty retry, repaired recovery for each SDK | [JSON report](artifacts/reports/local-recovery-demo.json) |
 | New L1 devnet reads | viem and ethers pass; chain 1105, client `newl1/v0.1.3` | [RPC observations](artifacts/reports/newl1-probe.json) |
-| Live devnet transfer recovery | Not executed; development balance is zero | [Readiness report](artifacts/reports/newl1-devnet-readiness.json) |
+| Live devnet transfer recovery | Both SDKs: one wei, one raw submission, one dropped acknowledgement, keyless new-process recovery, RPC-observed execution finality | [Live proof](artifacts/reports/newl1-devnet-proof.json) |
+| Test-asset bridge | BSC Testnet source receipt successful; development assets available on New L1 | [Bridge proof](artifacts/reports/bridge-proof.json) |
 | Upstream overlap | Public documentation inspected at a recorded revision; internal suite coverage unconfirmed | [Coverage audit](docs/UPSTREAM_COVERAGE_AUDIT.md) |
 
 The faulty local application signs a **second** one-wei payment after a lost acknowledgement; the oracle rejects its two-wei result. The repaired example persists the original operation hash before broadcast and reconciles it in a new OS process without a signing key. It sends once and delivers one wei. This is a deliberately constructed application error, not a reported defect in either SDK or BNB infrastructure.
 
 **Anvil is a local EVM, not a New L1 simulator.** Local inclusion is reported as `included-local`; it is never labelled New L1 execution finality. The read-only probe sends no transaction. The 17 tests are not the proposed 40-scenario grant deliverable.
+
+Live recovery evidence includes the original transaction identifiers, recipients, nonces, and canonical block observations: [viem](artifacts/reports/newl1-viem-recovery.json), [ethers](artifacts/reports/newl1-ethers-recovery.json). The `execution-finalized` result relies on the configured RPC's receipt, canonical-block, and documented execution-finalized-height observations; it is not an independent consensus proof.
 
 ## Run the prototype
 
